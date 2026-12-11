@@ -31,6 +31,7 @@ SET author_name = EXCLUDED.author_name,
 SELECT * FROM tx_demo_authors ORDER BY author_id;
 SELECT * FROM tx_demo_poems ORDER BY poem_id;
 ```
+<img width="601" height="137" alt="image" src="https://github.com/user-attachments/assets/0f94cd0f-740f-4079-acd7-252c6b5b9140" />
 
 
 ## 2. Базовые операции с транзакциями
@@ -61,6 +62,7 @@ COMMIT;
 SELECT * FROM tx_demo_poems WHERE author_id = 1;
 SELECT * FROM tx_demo_authors WHERE author_id = 1;
 ```
+<img width="470" height="128" alt="image" src="https://github.com/user-attachments/assets/5b7350ea-8fa0-48af-b9f0-aa969b1e70f5" />
 
 **Ожидаемый результат:** стихотворение сохранено, `poem_count` автора увеличен на 1. Обе операции зафиксированы вместе.
 
@@ -88,6 +90,7 @@ SELECT * FROM tx_demo_authors WHERE author_id = 2;
 ```
 
 **Ожидаемый результат:** после `ROLLBACK` новая запись отсутствует, а значение `poem_count` возвращается к состоянию до транзакции.
+<img width="497" height="137" alt="image" src="https://github.com/user-attachments/assets/83faa4a0-3ce2-44df-b42d-54fd92ba8690" />
 
 ### 2.2. Ошибка внутри транзакции
 
@@ -119,6 +122,7 @@ SELECT * FROM tx_demo_authors WHERE author_id = 1;
 ```
 
 **Ожидаемый результат:** PostgreSQL сообщает `division by zero`. После `ROLLBACK` отменяются и `INSERT`, и `UPDATE`, выполненные до ошибки.
+<img width="402" height="128" alt="image" src="https://github.com/user-attachments/assets/8ea864bd-738c-4589-99d9-000ab5285b35" />
 
 **Сценарий 2 — ошибка ограничения целостности.**
 
@@ -140,6 +144,7 @@ SELECT * FROM tx_demo_poems
 WHERE title = 'Ещё одна запись перед ошибкой';
 SELECT * FROM tx_demo_authors WHERE author_id = 1;
 ```
+<img width="783" height="182" alt="image" src="https://github.com/user-attachments/assets/3acf3c0e-69d7-43df-b2b5-202d2cb3af3f" />
 
 **Ожидаемый результат:** PostgreSQL сообщает о нарушении `CHECK constraint`. Транзакция не фиксируется; после `ROLLBACK` вставленная запись также исчезает.
 
